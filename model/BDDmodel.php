@@ -13,4 +13,11 @@ function get_bdd()
     return new PDO($dsn, $user, $password);
 }
 
+function get_part_name($id)
+{
+    $bdd = get_bdd();
+    $query = $bdd->query('SELECT nom_util FROM utilisateur WHERE id = ' . $id);
+    return $query->fetch(PDO::FETCH_ASSOC);
+}
+
 ?>

@@ -47,23 +47,24 @@ require_once '../model/BDDmodel.php';
             </header>
         </div>
     </header>
+
+    <!-- CORP DE PAGE -->
     <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen">
         <main>
+            <!-- bandeau validation -->
             <div class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-[15px] leading-6 text-sky-900 drop-shadow-sm"
                 role="status">Musique ajoutée à votre bibliothèque.
             </div>
-
-            <!--
-            <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-[15px] leading-6 text-rose-800 drop-shadow-sm"
-                role="alert">Adresse e-mail ou mot de passe incorrect.</div>
-            -->
             <br>
+
+            <!-- TITRE de page -->
             <div class="flex flex-col gap-1">
                 <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Ma bibliothèque</h1>
                 <p class="text-[15px] leading-6 text-slate-500">Gérez vos morceaux préférés et ajustez vos notes.</p>
             </div>
             <br>
 
+            <!-- GRILLE de travaille -->
             <div class="grid gap-6 sm:grid-cols-2">
                 <article class="flex flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-6 shadow-md">
                     <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>
