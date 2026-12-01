@@ -1,0 +1,13 @@
+{
+    "name": "td21_9/musicode",
+    "type": "project",
+    "authors": [
+        {
+            "name": "i2503529",
+            "email": "Maxime.Lepoittevin.Etu@univ-lemans.fr"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}
