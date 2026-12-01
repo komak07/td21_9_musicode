@@ -1,3 +1,4 @@
+<?php include "../model/BDDmodel.php" ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -32,13 +33,33 @@
     <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen"> <!-- la div importante qui prend tout le contenu -->
 
         <div class="flex flex-col gap-1">
-            <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Catalogue des musiques</h1>
-            <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre bibliothèque.</p>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                    <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Catalogue des musiques</h1>
+                    <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre bibliothèque.</p>
+                </div>
+                <a href="AjoutMusique.php" class="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-[13.8px] font-medium text-white shadow-sm hover:bg-sky-700">
+                    <span class="text-lg leading-[18px]" aria-hidden="true">＋</span> Nouvelle musique
+                </a>
+            </div>
         </div>
 
 
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
+            <?php foreach(get_musiques() as $musique){ ?>
+
+                <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
+                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><? $musique['nom_mus']?></a></h2>
+                <p class="text-[13.6px] text-slate-500">Queen · Album : A Night at the Opera</p>
+                <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
+                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
+                    <a href="ficheMusique.php?id_mus<?$musique['id_mus']?>" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
+                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
+                </div>
+            </article>
+
+            <?php } ?>
+            <!--<article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
                 <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>
                 <p class="text-[13.6px] text-slate-500">Queen · Album : A Night at the Opera</p>
                 <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
@@ -66,7 +87,7 @@
                     <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                     <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
                 </div>
-            </article>
+            </article>-->
         </div>
 
     </div>
@@ -75,4 +96,5 @@
         <p>© 2026 Musicode · IUT Laval - R3.01 Développement web 2026-2027.</p>
     </footer>
 </body>
+
 </html>
