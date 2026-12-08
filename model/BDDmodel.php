@@ -1,13 +1,15 @@
 <?php
 
-require '../.env';
+
 
 function get_bdd()
 {
     $serveur = "localhost";
+
     $base = "musicode_21_9";
     $user = "root";
     $password = "";
+
 
     $dsn = "mysql:host=$serveur;dbname=$base;charset=utf8mb4";
     return new PDO($dsn, $user, $password);
