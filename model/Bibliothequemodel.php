@@ -15,4 +15,36 @@ function getMusiquesBibliotheque(PDO $pdo, string $mailUtil): array
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function updateNoteMusique(PDO $pdo, string $mailUtil, string $idMus, int $note): bool
+{
+    $sql = '
+        UPDATE BIBLIOTHEQUE
+        SET note = :note
+        WHERE mail_util = :mail_util AND id_mus = :id_mus
+    ';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'note' => $note,
+        'mail_util' => $mailUtil,
+        'id_mus' => $idMus,
+    ]);
+
+    return $stmt->rowCount() > 0;
+}
+
+function deleteMusicfromBibliotheque(PDO $pdo, string $mailUtil, string $idMus): bool
+{
+    $sql = '
+        DELETE FROM BIBLIOTHEQUE
+        WHERE mail_util = :mail_util AND id_mus = :id_mus
+    ';
+
+    $stmt = $pdo->prepare($sql);
+    return $stmt->execute([
+        'mail_util' => $mailUtil,
+        'id_mus' => $idMus,
+    ]);
+}
+
 ?>

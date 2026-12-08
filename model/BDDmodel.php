@@ -8,9 +8,9 @@ $dotenv->safeLoad();
 function get_bdd()
 {
     $serveur = 'localhost';
-    $base = $_ENV['BDDNAME'];
-    $user = $_ENV['BDDUSER'];
-    $password = $_ENV['BDDPASSWORD'];
+    $base = $_ENV['BDD_NAME'];
+    $user = $_ENV['BDD_USER'];
+    $password = $_ENV['BDD_PASSWORD'];
 
     $dsn = "mysql:host=$serveur;dbname=$base;charset=utf8mb4";
 
