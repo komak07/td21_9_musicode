@@ -86,8 +86,9 @@ try {
             <br>
 
             <!-- GRILLE de travaille -->
-            <?php foreach ($musics as $music): ?>
+            
                 <div class="grid gap-6 sm:grid-cols-2">
+                    <?php foreach ($musics as $music): ?>
                     <article class="flex flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-6 shadow-md">
                         <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700"
                                 href="#"><?= htmlspecialchars($music['title']) ?></a></h2>
@@ -112,8 +113,9 @@ try {
                                 de ma bibliothèque</button>
                         </form>
                     </article>
+                    <?php endforeach; ?>
                 </div>
-            <?php endforeach; ?>
+            
         </main>
     </div>
 
