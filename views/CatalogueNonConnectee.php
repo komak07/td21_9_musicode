@@ -1,5 +1,5 @@
 <?php
-include 'model/NonConnecteModel.php';
+include_once 'model/NonConnecteModel.php';
 ?>
 
 <!DOCTYPE html>

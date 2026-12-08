@@ -18,12 +18,7 @@ function check_connexion($mail,$mdp){
     $stmt->execute([':mail' => $mail]);
 
     $utilisateur = $stmt->fetch(PDO::FETCH_ASSOC);
-    if($utilisateur){
-        echo "c'est bon , mdp camille123 = ".password_hash('camille123', PASSWORD_DEFAULT);
-        if(password_verify($mdp, $utilisateur['mdp_util'])){
-            echo "Connecté, vraiment";
-        }
-    }
+
     if ($utilisateur && password_verify($mdp, $utilisateur['mdp_util'])) {
         session_regenerate_id(true);
         $_SESSION['connecte'] = true;
@@ -32,6 +27,33 @@ function check_connexion($mail,$mdp){
     }
 
     return false;
+}
+
+function inscrire_util(string $nom, string $mail, string$mdp): bool
+{
+    $pdo = get_bdd();
+
+    // 1. Vérifier si l'email existe déjà en base
+    $stmt =$pdo->prepare("SELECT mail_util FROM utilisateur WHERE mail_util = :mail");
+    $stmt->execute([':mail' =>$mail]);
+
+    if ($stmt->fetch()) {
+        return false; // L'adresse e-mail est déjà prise
+    }
+
+    // 2. Hacher le mot de passe
+    $mdpHache = password_hash($mdp, PASSWORD_DEFAULT);
+
+    // 3. Insérer le nouvel utilisateur (adapte les colonnes selon ton scriptV1.sql)
+    $sql = "INSERT INTO utilisateur (mail_util, nom_util, mdp_util) 
+            VALUES (:mail, :nom, :mdp)";
+    $stmt = $pdo->prepare($sql);
+
+    return $stmt->execute([
+        ':mail' => $mail,
+        ':nom'  => $nom,
+        ':mdp'  => $mdpHache,
+    ]);
 }
 
 

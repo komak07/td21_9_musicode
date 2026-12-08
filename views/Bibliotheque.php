@@ -1,6 +1,6 @@
 <?php
-session_start();
-require_once '../model/BDDmodel.php';
+//session_start();
+//require_once '../model/BDDmodel.php';
 
 ?>
 <!DOCTYPE html>
@@ -39,8 +39,8 @@ require_once '../model/BDDmodel.php';
                         <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Mon
                             compte</a>
                         <form method="post" action="#">
-                            <button type="button"
-                                class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
+                            <a href="?page=deconnexion"><button type="button"
+                                class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button></a>
                         </form>
                     </nav>
                 </div>
