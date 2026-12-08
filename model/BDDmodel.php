@@ -20,4 +20,13 @@ function get_bdd()
     return $pdo;
 }
 
+function get_musiques(){
+    $BDD = get_bdd();
+
+    $query = "SELECT * FROM MUSIQUE";
+    $stmt = $BDD->query($query);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 ?>
