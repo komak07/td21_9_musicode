@@ -1,3 +1,7 @@
+<?php
+include 'model/NonConnecteModel.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,6 +15,7 @@
             --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
         }
     </style>
+
 </head>
 
 <body>
@@ -21,9 +26,9 @@
                 <span>Musicode</span>
             </a>
             <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Connexion</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Inscription</a>
+                <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="" aria-current="page">Catalogue</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=connexion">Connexion</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=inscription">Inscription</a>
             </nav>
         </div>
     </header>
@@ -37,6 +42,24 @@
 
 
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+            <?php foreach (get_musiques() as $musique) { ?>
+                <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
+                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= $musique['nom_mus'] ?></a></h2>
+                    <p class="text-[13.6px] text-slate-500">
+                        <?= htmlspecialchars($musique['aut_mus']) ?>
+                        <?php if (!empty($musique['alb_mus'])) : ?>
+                            · Album : <?= htmlspecialchars($musique['alb_mus']) ?>
+                        <?php endif; ?>
+                    </p>
+                    <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
+                    <div class="mt-auto flex items-center justify-between gap-2 pt-3">
+                        <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
+                        <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
+                    </div>
+                </article>
+            <?php } ?>
+            <!--
             <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
                 <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>
                 <p class="text-[13.6px] text-slate-500">Queen · Album : A Night at the Opera</p>
@@ -65,7 +88,7 @@
                     <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                     <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
                 </div>
-            </article>
+            </article>-->
         </div>
 
     </div>
@@ -74,4 +97,5 @@
         <p>© 2026 Musicode · IUT Laval - R3.01 Développement web 2026-2027.</p>
     </footer>
 </body>
+
 </html>

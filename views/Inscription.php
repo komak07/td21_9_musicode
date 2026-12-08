@@ -21,9 +21,9 @@
                 <span>Musicode</span>
             </a>
             <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#" aria-current="page">Catalogue</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Connexion</a>
-                <a class="text-[13.6px] text-slate-800 underline underline-offset-4 " href="#">Inscription</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=catalogue" aria-current="page">Catalogue</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=connexion">Connexion</a>
+                <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="">Inscription</a>
             </nav>
         </div>
     </header>
@@ -50,7 +50,7 @@
                 </div>
                 <button type="button" class="w-full cursor-pointer rounded-lg bg-linear-to-r from-sky-400 to-indigo-400 py-2 text-[15.5px] leading-6 font-medium text-white hover:brightness-105">Créer mon compte</button>
             </form>
-            <p class="text-[13.9px] text-slate-500">Déjà inscrit ? <a href="#" class="text-sky-600 hover:underline">Se connecter</a>.</p>
+            <p  type="submit" class="text-[13.9px] text-slate-500">Déjà inscrit ? <a href="?page=connexion" class="text-sky-600 hover:underline">Se connecter</a>.</p>
         </section>
     </div>
     <footer class="border-t border-slate-200 bg-white px-4 pt-[21px] pb-5 text-center text-[13.7px] text-slate-500">
