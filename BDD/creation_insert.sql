@@ -5,12 +5,12 @@ USE Musicode_21_9;
 CREATE TABLE UTILISATEUR(
    mail_util VARCHAR(50),
    nom_util VARCHAR(50) NOT NULL,
-   mdp_util VARCHAR(50) NOT NULL,
+   mdp_util VARCHAR(255) NOT NULL,
    PRIMARY KEY(mail_util)
 );
 
 CREATE TABLE MUSIQUE(
-   id_mus VARCHAR(50),
+   id_mus VARCHAR(50) NOT NULL AUTO_INCREMENT,
    nom_mus VARCHAR(50) NOT NULL,
    aut_mus VARCHAR(50) NOT NULL,
    dur_mus BIGINT NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE BIBLIOTHEQUE(
 
 -- 1. Utilisateurs
 INSERT INTO UTILISATEUR (mail_util, nom_util, mdp_util) VALUES
-('camille.dupont@example.fr', 'Camille Dupont', 'hash_mdp_camille_01'),
+('camille.dupont@example.fr', 'Camille Dupont', '$2y$10$K4xAx87GyeiLbRE8aSnpwOYuxeYHIdn.HWLyVFa0nSKT97EZVQJVC'),
 ('lucas.martin@example.fr', 'Lucas Martin', 'hash_mdp_lucas_02'),
 ('ines.benali@example.fr', 'Inès Benali', 'hash_mdp_ines_03'),
 ('thomas.leroy@example.fr', 'Thomas Leroy', 'hash_mdp_thomas_04'),
