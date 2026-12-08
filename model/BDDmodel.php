@@ -1,16 +1,32 @@
 <?php
 
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 
+$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->safeLoad();
 
 function get_bdd()
 {
-    $serveur = "localhost";
-    $base = $_ENV['BDDNAME'];
-    $user = $_ENV['BDDUSER'];
-    $password = $_ENV['BDDPASSWORD'];
+    $serveur = 'localhost';
+    $base = $_ENV['BDD_NAME'];
+    $user = $_ENV['BDD_USER'];
+    $password = $_ENV['BDD_PASSWORD'];
 
     $dsn = "mysql:host=$serveur;dbname=$base;charset=utf8mb4";
-    return new PDO($dsn, $user, $password);
+
+    $pdo = new PDO($dsn, $user, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    return $pdo;
+}
+
+function get_musiques(){
+    $BDD = get_bdd();
+
+    $query = "SELECT * FROM MUSIQUE";
+    $stmt = $BDD->query($query);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 ?>
