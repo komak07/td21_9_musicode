@@ -41,10 +41,12 @@ function deleteMusicfromBibliotheque(PDO $pdo, string $mailUtil, string $idMus):
     ';
 
     $stmt = $pdo->prepare($sql);
-    return $stmt->execute([
+    $stmt->execute([
         'mail_util' => $mailUtil,
         'id_mus' => $idMus,
     ]);
+
+    return $stmt->rowCount() === 1;
 }
 
 ?>

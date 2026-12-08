@@ -11,9 +11,9 @@ try {
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $action = $_POST['action'] ?? '';
-        $idMus = $_POST['id_mus'] ?? '';
+        $idMus = trim((string) ($_POST['id_mus'] ?? ''));
 
-        if ($idMus === false || $idMus === null) {
+        if (!preg_match('/^MUS\d+$/', $idMus)) {
             throw new InvalidArgumentException('Identifiant de musique invalide.');
         }
 
@@ -27,7 +27,10 @@ try {
             updateNoteMusique($pdo, $mailUtil, $idMus, $note);
             $message = 'Note mise à jour.';
         } elseif ($action === 'delete') {
-            deleteMusicfromBibliotheque($pdo, $mailUtil, $idMus);
+            if (!deleteMusicfromBibliotheque($pdo, $mailUtil, $idMus)) {
+                throw new InvalidArgumentException('Cette musique n’est pas présente dans votre bibliothèque.');
+            }
+
             $message = 'Musique retirée de votre bibliothèque.';
         }
     }
@@ -132,7 +135,7 @@ try {
                             <input type="hidden" name="action" value="update">
                             <input type="hidden" name="id_mus" value="<?= htmlspecialchars((string) $music['id'], ENT_QUOTES, 'UTF-8') ?>">
                             <label for="rating-<?= (int) $music['id'] ?>" class="text-[13.6px] text-slate-600">Note</label>
-                            <input type="number" id="rating-<?= (int) $music['id'] ?>" name="rating" min="0" max="5" step="1"
+                            <input type="number" id="rating-<?= (string) $music['id'] ?>" name="rating" min="0" max="5" step="1"
                                 value="<?= htmlspecialchars((string) ($music['note'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                                 class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-base leading-6 text-slate-900">
                             <button type="submit"
@@ -143,7 +146,7 @@ try {
 
                         <form method="post" class="pt-3" onsubmit="return confirm('Retirer cette musique de votre bibliothèque ?');">
                             <input type="hidden" name="action" value="delete">
-                            <input type="hidden" name="id_mus" value="<?= (int) $music['id'] ?>">
+                            <input type="hidden" name="id_mus" value="<?= htmlspecialchars((string) $music['id'], ENT_QUOTES, 'UTF-8') ?>">
                             <button type="submit"
                                 class="cursor-pointer rounded-lg border border-rose-200 bg-rose-100 px-3 py-1 text-[13.7px] leading-5 text-rose-700 hover:brightness-95">Retirer
                                 de ma bibliothèque</button>
