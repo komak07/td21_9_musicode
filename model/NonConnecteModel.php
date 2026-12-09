@@ -1,15 +1,5 @@
 <?php
 
-function get_musiques(){
-
-    $pdo = get_bdd();
-
-    $sql = "SELECT * FROM musique";
-    $stmt = $pdo->query($sql);
-
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
-
 function check_connexion($mail,$mdp){
     $pdo = get_bdd();
 
@@ -56,5 +46,14 @@ function inscrire_util(string $nom, string $mail, string$mdp): bool
     ]);
 }
 
+function get_musiques(){
+
+    $pdo = get_bdd();
+
+    $sql = "SELECT * FROM musique";
+    $stmt = $pdo->query($sql);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
 ?>

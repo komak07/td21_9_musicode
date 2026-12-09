@@ -45,7 +45,7 @@ include_once 'model/NonConnecteModel.php';
 
             <?php foreach (get_musiques() as $musique) { ?>
                 <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= $musique['nom_mus'] ?></a></h2>
+                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= htmlspecialchars($musique['nom_mus']) ?></a></h2>
                     <p class="text-[13.6px] text-slate-500">
                         <?= htmlspecialchars($musique['aut_mus']) ?>
                         <?php if (!empty($musique['alb_mus'])) : ?>
