@@ -28,7 +28,6 @@ CREATE TABLE BIBLIOTHEQUE(
    FOREIGN KEY(id_mus) REFERENCES MUSIQUE(id_mus)
 );
 
-
 -- 1. Utilisateurs
 INSERT INTO UTILISATEUR (mail_util, nom_util, mdp_util) VALUES
 ('camille.dupont@example.fr', 'Camille Dupont', '$2y$10$K4xAx87GyeiLbRE8aSnpwOYuxeYHIdn.HWLyVFa0nSKT97EZVQJVC'),

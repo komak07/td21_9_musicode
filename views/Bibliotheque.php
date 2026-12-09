@@ -3,7 +3,8 @@
 require_once 'model/BDDmodel.php';
 require_once 'model/Bibliothequemodel.php';
 
-$mailUtil = 'camille.dupont@example.fr';
+//$mailUtil = 'camille.dupont@example.fr';
+$mailUtil = $_SESSION['mail'] ?? null;
 $message = '';
 
 try {
