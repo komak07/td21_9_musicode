@@ -1,7 +1,7 @@
 <?php
 //session_start();
-//require_once '../model/BDDmodel.php';
-require_once '../model/Bibliothequemodel.php';
+require_once 'model/BDDmodel.php';
+require_once 'model/Bibliothequemodel.php';
 
 $mailUtil = 'camille.dupont@example.fr';
 $message = '';
