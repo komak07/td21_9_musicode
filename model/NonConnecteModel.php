@@ -1,15 +1,5 @@
 <?php
 
-function get_musiques(){
-
-    $pdo = get_bdd();
-
-    $sql = "SELECT * FROM musique";
-    $stmt = $pdo->query($sql);
-
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
-
 function check_connexion($mail,$mdp){
     $pdo = get_bdd();
 
@@ -19,13 +9,14 @@ function check_connexion($mail,$mdp){
 
     $utilisateur = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    var_dump($mail, $utilisateur, $utilisateur ? password_verify($mdp, $utilisateur['mdp_util']) : null);
     if ($utilisateur && password_verify($mdp, $utilisateur['mdp_util'])) {
         session_regenerate_id(true);
         $_SESSION['connecte'] = true;
         $_SESSION['mail'] = $utilisateur['mail_util'];
         return true;
     }
-
+    
     return false;
 }
 
@@ -56,5 +47,14 @@ function inscrire_util(string $nom, string $mail, string$mdp): bool
     ]);
 }
 
+function get_musiques(){
+
+    $pdo = get_bdd();
+
+    $sql = "SELECT * FROM musique";
+    $stmt = $pdo->query($sql);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
 ?>

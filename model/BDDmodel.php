@@ -19,7 +19,7 @@ function get_bdd()
 
     return $pdo;
 }
-
+/* au lancement du projet, il y a une erreur de double appelle avec NonConnecteModel.php, donc j'ai commenté la fonction get_musiques() ici pour éviter le conflit.
 function get_musiques(){
     $BDD = get_bdd();
 
@@ -28,5 +28,5 @@ function get_musiques(){
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
-
+*/
 ?>
