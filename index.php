@@ -80,7 +80,15 @@ if (isset($_GET['page'])) {
 
                 header('Location: index.php');
                 exit;
-
+            case 'mon_compte':
+                require 'views/MonCompte.php';
+                break;
+            case 'catalogue':
+                require 'views/CatalogueConnectee.php';
+                break;
+            case 'bibliotheque':
+                require 'views/Bibliotheque.php';
+                break;
             default:
                 require 'views/Bibliotheque.php';
         }
