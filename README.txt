@@ -15,5 +15,6 @@
 ⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀ 
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠻⠿⠿⠿⠿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 
-il manque un acces catalogue, quand on est connecter, une page qui affiche les detaille d'une musique depuis catalogue connecté, un acces a la page mon compte.
+il manque un acces catalogue, quand on est connecter, une page qui affiche les detaille d'une musique depuis catalogue connecté.
 sa parait pas grand chose, je pressent 3bonne heures de taff.
+la page mon compte est pas active est les pre remplie

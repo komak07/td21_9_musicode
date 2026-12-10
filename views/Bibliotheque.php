@@ -83,10 +83,12 @@ try {
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
                         <a class="text-[13.6px] text-slate-800 underline-offset-4"
-                            href="../views/CatalogueNonConnecte.php" aria-current="page">Catalogue</a>
+                            href="?page=catalogue" aria-current="page">Catalogue</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" 
+                            href="#">Ajouter une musique</a>
                         <a class="text-[13.6px] text-slate-800 underline underline-offset-4 hover:underline" href="#">Ma
                             bibliothèque</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Mon
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=mon_compte">Mon
                             compte</a>
                         <form method="post" action="#">
                             <a href="?page=deconnexion"><button type="button"
