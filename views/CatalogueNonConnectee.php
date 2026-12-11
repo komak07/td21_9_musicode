@@ -52,7 +52,7 @@ include_once 'model/NonConnecteModel.php';
                             · Album : <?= htmlspecialchars($musique['alb_mus']) ?>
                         <?php endif; ?>
                     </p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
+                    <p class="pt-2 text-xs text-slate-400">Durée : <?= htmlspecialchars((string) $musique['dur_mus'], ENT_QUOTES, 'UTF-8') ?></p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
                         <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                         <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>

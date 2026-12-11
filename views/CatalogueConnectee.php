@@ -1,6 +1,19 @@
 <?php
 include_once 'model/NonConnecteModel.php';
+$listeMusiques = $musiques ?? (function_exists('get_musiques') ? get_musiques() : []);
 ?>
+
+<?php if (!empty($message)): ?>
+    <div class="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900" role="status">
+        <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
+
+<?php if (!empty($erreur)): ?>
+    <div class="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">
+        <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -27,46 +40,59 @@ include_once 'model/NonConnecteModel.php';
                 <span>Musicode</span>
             </a>
             <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                <a class="text-[13.6px] text-slate-800 underline underline-offset-4"
-                    href="?page=catalogue" aria-current="page">Catalogue</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline"
-                    href="?page=bibliotheque">Ma bibliothèque</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline"
-                    href="?page=mon_compte">Mon compte</a>
+                <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="?page=catalogue"
+                    aria-current="page">Catalogue</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=bibliotheque">Ma
+                    bibliothèque</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=mon_compte">Mon
+                    compte</a>
                 <form method="post" action="#">
                     <a href="?page=deconnexion"><button type="button"
-                        class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button></a>
+                            class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button></a>
                 </form>
             </nav>
         </div>
     </header>
 
-    <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen"> <!-- la div importante qui prend tout le contenu -->
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen">
+        <!-- la div importante qui prend tout le contenu -->
 
         <div class="flex flex-col gap-1">
             <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Catalogue des musiques</h1>
-            <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre bibliothèque.</p>
+            <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre
+                bibliothèque.</p>
         </div>
 
 
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-            <?php foreach (get_musiques() as $musique) { ?>
+            <?php foreach ($listeMusiques as $musique): ?>
                 <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= htmlspecialchars($musique['nom_mus']) ?></a></h2>
+                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700"
+                            href="#"><?= htmlspecialchars($musique['nom_mus']) ?></a></h2>
                     <p class="text-[13.6px] text-slate-500">
                         <?= htmlspecialchars($musique['aut_mus']) ?>
-                        <?php if (!empty($musique['alb_mus'])) : ?>
+                        <?php if (!empty($musique['alb_mus'])): ?>
                             · Album : <?= htmlspecialchars($musique['alb_mus']) ?>
                         <?php endif; ?>
                     </p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
+                    <p class="pt-2 text-xs text-slate-400">Durée :
+                        <?= htmlspecialchars((string) $musique['dur_mus'], ENT_QUOTES, 'UTF-8') ?>
+                    </p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
                         <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                        <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
+                        <form method="post" action="?page=catalogue">
+                            <input type="hidden" name="action" value="add_bibliotheque">
+                            <input type="hidden" name="id_mus"
+                                value="<?= htmlspecialchars((string) $musique['id_mus'], ENT_QUOTES, 'UTF-8') ?>">
+                            <button type="submit"
+                                class="cursor-pointer rounded-lg border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700 hover:bg-sky-100">
+                                + Ajouter à ma bibliothèque
+                            </button>
+                        </form>
                     </div>
                 </article>
-            <?php } ?>
+            <?php endforeach; ?>
             <!--
             <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
                 <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>

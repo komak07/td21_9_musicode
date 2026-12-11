@@ -15,7 +15,7 @@ function getMusiquesBibliotheque(PDO $pdo, string $mailUtil): array
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function updateNoteMusique(PDO $pdo, string $mailUtil, string $idMus, int $note): bool
+function updateNoteMusique(PDO $pdo, string $mailUtil, int $idMus, int $note): bool
 {
     $sql = '
         UPDATE BIBLIOTHEQUE
@@ -24,16 +24,15 @@ function updateNoteMusique(PDO $pdo, string $mailUtil, string $idMus, int $note)
     ';
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        'note' => $note,
-        'mail_util' => $mailUtil,
-        'id_mus' => $idMus,
-    ]);
+    $stmt->bindValue(':note', $note, PDO::PARAM_INT);
+    $stmt->bindValue(':mail_util', $mailUtil, PDO::PARAM_STR);
+    $stmt->bindValue(':id_mus', $idMus, PDO::PARAM_INT);
+    $stmt->execute();
 
     return $stmt->rowCount() > 0;
 }
 
-function deleteMusicfromBibliotheque(PDO $pdo, string $mailUtil, string $idMus): bool
+function deleteMusicfromBibliotheque(PDO $pdo, string $mailUtil, int $idMus): bool
 {
     $sql = '
         DELETE FROM BIBLIOTHEQUE
@@ -41,23 +40,23 @@ function deleteMusicfromBibliotheque(PDO $pdo, string $mailUtil, string $idMus):
     ';
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        'mail_util' => $mailUtil,
-        'id_mus' => $idMus,
-    ]);
+    $stmt->bindValue(':mail_util', $mailUtil, PDO::PARAM_STR);
+    $stmt->bindValue(':id_mus', $idMus, PDO::PARAM_INT);
+    $stmt->execute();
 
     return $stmt->rowCount() === 1;
 }
 
-function validerIdMusique(string $idMus): string
+function validerIdMusique(string|int $idMus): int
 {
-    $idNettoye = trim($idMus);
+    $idNettoye = is_string($idMus) ? trim($idMus) : $idMus;
+    $idValide = filter_var($idNettoye, FILTER_VALIDATE_INT);
 
-    if (!preg_match('/^MUS\d+$/', $idNettoye)) {
+    if ($idValide === false || $idValide === null || $idValide <= 0) {
         throw new InvalidArgumentException('Identifiant de musique invalide.');
     }
 
-    return $idNettoye;
+    return $idValide;
 }
 
 function validerNoteMusique(mixed $noteBrute): int
@@ -117,6 +116,23 @@ function formaterMusiquesBibliotheque(array $musiquesBDD): array
 function getMusiquesBibliothequeFormatees(PDO $pdo, string $mailUtil): array
 {
     return formaterMusiquesBibliotheque(getMusiquesBibliotheque($pdo, $mailUtil));
+}
+
+function ajouterMusiqueBibliotheque(PDO $pdo, string $mailUtil, int $idMus, int $noteDefaut = 2): bool
+{
+    $sql = '
+        INSERT IGNORE INTO BIBLIOTHEQUE (mail_util, id_mus, note)
+        VALUES (:mail_util, :id_mus, :note)
+    ';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'mail_util' => $mailUtil,
+        'id_mus'    => $idMus,
+        'note'      => $noteDefaut,
+    ]);
+
+    return $stmt->rowCount() > 0;
 }
 
 ?>

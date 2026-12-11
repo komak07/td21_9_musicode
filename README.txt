@@ -24,12 +24,29 @@ Depuis "Ma Bibliotheque"
 -[OK] Ma bibliotheque
 -//pouvoir acceder a "ajouter une musique"
 -[OK]pouvoir acceder a cathalogueConnecte
--degager un max de PHP
+-[OK]degager un max de PHP
+-[OK]utiliser un controller
+-[FLM]corriger l'affichage time des musique
+-[OK] un bug empeche de MAJ les note de musique
 
 Depuis "Mon Compte"
--pouvoir ce Déconnecté
+-[OK]pouvoir ce Déconnecté
 -[OK] Ma bibliotheque
--pouvoir acceder a "ajouter une musique"
--pouvoir acceder a cathalogue
-avoir l'affichage par default correct
-rendre la MAJ MDP fonctionnel
+-//pouvoir acceder a "ajouter une musique"
+-[OK]pouvoir acceder a cathalogue
+-avoir l'affichage par default correct
+-rendre la MAJ MDP fonctionnel
+
+Depuis "Catalogue"
+-voire la fiche fonctionnel (sa implique un usage de l'id dans la consigne, une fiche par musique bilan c'est chiant mais pas dur)
+-[OK]ajouter la musique {impliquera certainement un remaniement de BDD pour auto increment}
+-[OK]utiliser une variable pour recuperer le time musique
+-[FLM]corriger l'affichage time des musique
+-[OK]retirer le popup vibe codé de mort que l'ia a clairement extrapoler !
+
+Depuis "CatalogueNonConnectee"
+-voire la fiche fonctionnel (sa implique un usage de l'id dans la consigne, une fiche par musique bilan c'est chiant mais pas dur)
+
+ALTERATION BDD
+-[OK]tout les id sont des INT
+-[OK]Adapté tout le code

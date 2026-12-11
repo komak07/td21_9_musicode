@@ -87,8 +87,9 @@ if (isset($_GET['page'])) {
                 require 'controllers/BibliothequeController.php';
                 break;
             case 'catalogue':
-                require 'views/CatalogueConnectee.php';
+                require 'controllers/CatalogueConnecteeController.php';
                 break;
+            
             default:
                 require 'controllers/BibliothequeController.php';
         }
