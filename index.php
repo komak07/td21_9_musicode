@@ -83,20 +83,20 @@ if (isset($_GET['page'])) {
             case 'mon_compte':
                 require 'views/MonCompte.php';
                 break;
+            case 'bibliotheque':
+                require 'controllers/BibliothequeController.php';
+                break;
             case 'catalogue':
                 require 'views/CatalogueConnectee.php';
                 break;
-            case 'bibliotheque':
-                require 'views/Bibliotheque.php';
-                break;
             default:
-                require 'views/Bibliotheque.php';
+                require 'controllers/BibliothequeController.php';
         }
     }
-} else {
+} else {// Si aucune page n'est spécifiée, on redirige vers la page par défaut
     if (!isset($_SESSION['connecte']) || !$_SESSION['connecte']) {
         require 'controllers/NonConnecteController.php'; // Charge les musiques + la vue CatalogueNonConnectee
     } else {
-        require 'views/Bibliotheque.php';
+        require 'controllers/BibliothequeController.php';
     }
 }
