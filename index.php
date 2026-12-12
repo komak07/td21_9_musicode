@@ -19,7 +19,7 @@ if (isset($_GET['page'])) {
                         exit;
                     } else {
                         $erreur = "Identifiants incorrects.";
-                        echo $erreur;
+                        echo $erreur."ceci est un text";
                     }
                 }
                 require 'views/Connexion.php';

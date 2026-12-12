@@ -22,6 +22,7 @@ function check_connexion($mail,$mdp){
 
 function inscrire_util(string $nom, string $mail, string$mdp): bool
 {
+    echo "inscription !!!";
     $pdo = get_bdd();
 
     // 1. Vérifier si l'email existe déjà en base
