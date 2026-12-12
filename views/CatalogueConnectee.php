@@ -1,6 +1,15 @@
 <?php
 include_once 'model/NonConnecteModel.php';
 $listeMusiques = $musiques ?? (function_exists('get_musiques') ? get_musiques() : []);
+$ficheMusique = null;
+if (isset($_GET['fiche'])) {
+    foreach ($listeMusiques as $m) {
+        if ((string) $m['id_mus'] === (string) $_GET['fiche']) {
+            $ficheMusique = $m;
+            break;
+        }
+    }
+}
 ?>
 
 <?php if (!empty($message)): ?>
@@ -80,7 +89,7 @@ $listeMusiques = $musiques ?? (function_exists('get_musiques') ? get_musiques() 
                         <?= htmlspecialchars((string) $musique['dur_mus'], ENT_QUOTES, 'UTF-8') ?>
                     </p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                        <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
+                        <a href="?page=catalogue&fiche=<?= $musique['id_mus'] ?>" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                         <form method="post" action="?page=catalogue">
                             <input type="hidden" name="action" value="add_bibliotheque">
                             <input type="hidden" name="id_mus"
@@ -93,38 +102,49 @@ $listeMusiques = $musiques ?? (function_exists('get_musiques') ? get_musiques() 
                     </div>
                 </article>
             <?php endforeach; ?>
-            <!--
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>
-                <p class="text-[13.6px] text-slate-500">Queen · Album : A Night at the Opera</p>
-                <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
-                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
-                </div>
-            </article>
 
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Imagine</a></h2>
-                <p class="text-[13.6px] text-slate-500">John Lennon · Album : Imagine</p>
-                <p class="pt-2 text-xs text-slate-400">Durée : 03''03''</p>
-                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
-                </div>
-            </article>
-
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Stairway to Heaven</a></h2>
-                <p class="text-[13.6px] text-slate-500">Led Zeppelin · Album : Led Zeppelin IV</p>
-                <p class="pt-2 text-xs text-slate-400">Durée : 08''02''</p>
-                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
-                </div>
-            </article>-->
         </div>
-
+        <?php if ($ficheMusique !== null): ?>
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+            <div class="flex w-full max-w-[820px] flex-col gap-4 rounded-2xl bg-white p-6 shadow-2xl">
+                
+                <div class="rounded-lg border border-dashed border-slate-300 p-6">
+                    <div class="mx-auto flex max-w-[768px] flex-col gap-4">
+                        <a href="?page=catalogue" class="self-start text-[13.6px] text-slate-500 hover:text-slate-800">
+                            ← Retour au catalogue
+                        </a>
+                        <article class="flex flex-col gap-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
+                            <h1 class="text-[28px] leading-9 font-semibold text-slate-900 sm:text-[34px] sm:leading-10">
+                                <?= htmlspecialchars($ficheMusique['nom_mus'], ENT_QUOTES, 'UTF-8') ?>
+                            </h1>
+                            <p class="text-[17px] leading-7 text-slate-600">
+                                Par <?= htmlspecialchars($ficheMusique['aut_mus'], ENT_QUOTES, 'UTF-8') ?>
+                            </p>
+                            <?php if (!empty($ficheMusique['alb_mus'])): ?>
+                                <p class="pt-4 text-[13.7px] text-slate-500">
+                                    Album : <?= htmlspecialchars($ficheMusique['alb_mus'], ENT_QUOTES, 'UTF-8') ?>
+                                </p>
+                            <?php endif; ?>
+                            <p class="pt-2 text-sm text-slate-500">
+                                Durée : <?= htmlspecialchars((string) $ficheMusique['dur_mus'], ENT_QUOTES, 'UTF-8') ?>
+                            </p>
+                            <div class="pt-9">
+                                <form method="post" action="?page=catalogue">
+                                    <input type="hidden" name="action" value="add_bibliotheque">
+                                    <input type="hidden" name="id_mus"
+                                        value="<?= htmlspecialchars((string) $ficheMusique['id_mus'], ENT_QUOTES, 'UTF-8') ?>">
+                                    <button type="submit"
+                                        class="cursor-pointer rounded-lg bg-linear-to-r from-sky-400 to-indigo-400 px-5 py-2 text-[15.4px] leading-6 font-medium text-white hover:brightness-105">
+                                        Ajouter à ma bibliothèque
+                                    </button>
+                                </form>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
     </div>
 
     <footer class="border-t border-slate-200 bg-white px-4 pt-[21px] pb-5 text-center text-[13.7px] text-slate-500">

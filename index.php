@@ -11,7 +11,7 @@ if (isset($_GET['page'])) {
             case 'connexion':
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $mail = trim($_POST['mail_util'] ?? 'testmail');
-                    $mdp  = $_POST['mdp_util'] ?? 'test';
+                    $mdp = $_POST['mdp_util'] ?? 'test';
 
 
                     if (check_connexion($mail, $mdp)) {
@@ -19,7 +19,7 @@ if (isset($_GET['page'])) {
                         exit;
                     } else {
                         $erreur = "Identifiants incorrects.";
-                        echo $erreur."ceci est un text";
+                        echo $erreur . "ceci est un text";
                     }
                 }
                 require 'views/Connexion.php';
@@ -29,13 +29,14 @@ if (isset($_GET['page'])) {
                 $erreur = null;
 
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                    $nom          = trim($_POST['nom_util'] ?? '');
-                    $mail         = trim($_POST['mail_util'] ?? '');
-                    $mdp          = $_POST['mdp_util'] ?? '';
-                    $mdpConfirm   = $_POST['mdp_confirm'] ?? '';
+                    $nom = trim($_POST['nom_util'] ?? '');
+                    $mail = trim($_POST['mail_util'] ?? '');
+                    $mdp = $_POST['mdp_util'] ?? '';
+                    $mdpConfirm = $_POST['mdp_confirm'] ?? '';
 
                     if (empty($nom) || empty($mail) || empty($mdp)) {
                         $erreur = "Tous les champs sont obligatoires.";
+
                     } elseif (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
                         $erreur = "L'adresse e-mail n'est pas valide.";
                     } elseif ($mdp !== $mdpConfirm) {
@@ -46,6 +47,7 @@ if (isset($_GET['page'])) {
                         if (inscrire_util($nom, $mail, $mdp)) {
                             // Option A : Connecter directement l'utilisateur après inscription
                             session_regenerate_id(true);
+
                             $_SESSION['connecte'] = true;
                             $_SESSION['mail'] = $mail;
                             header('Location: index.php');
@@ -55,6 +57,7 @@ if (isset($_GET['page'])) {
                             // header('Location: index.php?page=connexion');
                             // exit;
                         } else {
+
                             $erreur = "Cette adresse e-mail est déjà utilisée.";
                         }
                     }
@@ -65,11 +68,11 @@ if (isset($_GET['page'])) {
 
 
             case 'catalogue':
-                require 'controllers/NonConnecteController.php';
+                require_once 'controllers/NonConnecteController.php';
                 break;
 
             default:
-                require 'views/CatalogueNonConnectee.php';
+                require_once 'views/CatalogueNonConnectee.php';
                 break;
         }
     } else {
@@ -81,6 +84,32 @@ if (isset($_GET['page'])) {
                 header('Location: index.php');
                 exit;
             case 'mon_compte':
+                $erreur = null;
+                $message = null;
+                require_once ('model/MonCompteModel.php');
+                if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                    $nom = trim($_POST['nom'] ?? '');
+                    $pwd = $_POST['pwd'] ?? '';
+                    $pwdConfirm = $_POST['pwd_confirm'] ?? '';
+
+                    if (empty($nom)) {
+                        $erreur = "Le nom d'affichage ne peut pas être vide.";
+                    } elseif (!empty($pwd) && $pwd !== $pwdConfirm) {
+                        $erreur = "Les nouveaux mots de passe ne correspondent pas.";
+                    } elseif (!empty($pwd) && strlen($pwd) < 6) {
+                        $erreur = "Le nouveau mot de passe doit contenir au moins 6 caractères.";
+                    } else {
+                        // Si $pwd est vide, on passe null (ou '') pour que modifier_util() ne change que le nom
+                        $nouveauMdp = !empty($pwd) ? $pwd : null;
+
+                        if (modifier_util($_SESSION['mail'], $nom, $nouveauMdp)) {
+                            $message = "Vos informations ont bien été mises à jour.";
+                        } else {
+                            $erreur = "Une erreur est survenue lors de la mise à jour.";
+                        }
+                    }
+                }
+
                 require 'views/MonCompte.php';
                 break;
             case 'bibliotheque':
@@ -89,7 +118,7 @@ if (isset($_GET['page'])) {
             case 'catalogue':
                 require 'controllers/CatalogueConnecteeController.php';
                 break;
-            
+
             default:
                 require 'controllers/BibliothequeController.php';
         }

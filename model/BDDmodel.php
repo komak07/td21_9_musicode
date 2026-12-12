@@ -29,4 +29,15 @@ function get_musiques(){
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 */
+
+function get_util($mail){
+    $pdo = get_bdd();
+
+    $sql = "SELECT * FROM utilisateur WHERE mail_util = :mail";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':mail' => $mail]);
+
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
 ?>

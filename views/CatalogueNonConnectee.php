@@ -1,5 +1,18 @@
 <?php
 include_once 'model/NonConnecteModel.php';
+include_once 'model/NonConnecteModel.php';
+$listeMusiques = get_musiques();
+$ficheMusique = null;
+
+if (isset($_GET['fiche'])) {
+    foreach ($listeMusiques as $m) {
+        if ((string) $m['id_mus'] === (string) $_GET['fiche']) {
+            $ficheMusique = $m;
+            break;
+        }
+    }
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -21,76 +34,93 @@ include_once 'model/NonConnecteModel.php';
 <body>
     <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
         <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
-            <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="#">
+            <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800"
+                href="#">
                 <!--<img class="block size-10" src="../public/assets/logo.svg" width="40" height="40" alt="">-->
                 <span>Musicode</span>
             </a>
             <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="" aria-current="page">Catalogue</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=connexion">Connexion</a>
-                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="?page=inscription">Inscription</a>
+                <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href=""
+                    aria-current="page">Catalogue</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline"
+                    href="?page=connexion">Connexion</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline"
+                    href="?page=inscription">Inscription</a>
             </nav>
         </div>
     </header>
 
-    <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen"> <!-- la div importante qui prend tout le contenu -->
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen">
+        <!-- la div importante qui prend tout le contenu -->
 
         <div class="flex flex-col gap-1">
             <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Catalogue des musiques</h1>
-            <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre bibliothèque.</p>
+            <p class="text-[15px] leading-6 text-slate-500">Découvrez les morceaux disponibles et ajoutez-les à votre
+                bibliothèque.</p>
         </div>
 
 
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-            <?php foreach (get_musiques() as $musique) { ?>
+            <?php foreach ($listeMusiques as $musique) { ?>
                 <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#"><?= htmlspecialchars($musique['nom_mus']) ?></a></h2>
+                    <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700"
+                            href="#"><?= htmlspecialchars($musique['nom_mus']) ?></a></h2>
                     <p class="text-[13.6px] text-slate-500">
                         <?= htmlspecialchars($musique['aut_mus']) ?>
-                        <?php if (!empty($musique['alb_mus'])) : ?>
+                        <?php if (!empty($musique['alb_mus'])): ?>
                             · Album : <?= htmlspecialchars($musique['alb_mus']) ?>
                         <?php endif; ?>
                     </p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : <?= htmlspecialchars((string) $musique['dur_mus'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="pt-2 text-xs text-slate-400">Durée :
+                        <?= htmlspecialchars((string) $musique['dur_mus'], ENT_QUOTES, 'UTF-8') ?></p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                        <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
+                        <a href="?fiche=<?= urlencode((string) $musique['id_mus']) ?>"
+                            class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
                         <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
                     </div>
                 </article>
             <?php } ?>
-            <!--
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Bohemian Rhapsody</a></h2>
-                <p class="text-[13.6px] text-slate-500">Queen · Album : A Night at the Opera</p>
-                <p class="pt-2 text-xs text-slate-400">Durée : 05''54''</p>
-                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
-                </div>
-            </article>
-
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Imagine</a></h2>
-                <p class="text-[13.6px] text-slate-500">John Lennon · Album : Imagine</p>
-                <p class="pt-2 text-xs text-slate-400">Durée : 03''03''</p>
-                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
-                </div>
-            </article>
-
-            <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
-                <h2 class="text-[19px] leading-7 font-semibold"><a class="text-slate-900 hover:text-sky-700" href="#">Stairway to Heaven</a></h2>
-                <p class="text-[13.6px] text-slate-500">Led Zeppelin · Album : Led Zeppelin IV</p>
-                <p class="pt-2 text-xs text-slate-400">Durée : 08''02''</p>
-                <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                    <a href="#" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
-                    <span class="text-xs text-slate-400">Connectez-vous pour ajouter</span>
-                </div>
-            </article>-->
         </div>
-
+        <?php if ($ficheMusique !== null): ?>
+            <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+                <div class="flex w-full max-w-[820px] flex-col gap-4 rounded-2xl bg-white p-6 shadow-2xl">
+                    <div class="rounded-lg border border-dashed border-slate-300 p-6">
+                        <div class="mx-auto flex max-w-[768px] flex-col gap-4">
+                            <a href="?page=catalogue" class="self-start text-[13.6px] text-slate-500 hover:text-slate-800">
+                                ← Retour au catalogue
+                            </a>
+                            <article
+                                class="flex flex-col gap-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
+                                <h1 class="text-[28px] leading-9 font-semibold text-slate-900 sm:text-[34px] sm:leading-10">
+                                    <?= htmlspecialchars($ficheMusique['nom_mus'], ENT_QUOTES, 'UTF-8') ?>
+                                </h1>
+                                <p class="text-[17px] leading-7 text-slate-600">
+                                    Par
+                                    <?= htmlspecialchars($ficheMusique['aut_mus'], ENT_QUOTES, 'UTF-8') ?>
+                                </p>
+                                <?php if (!empty($ficheMusique['alb_mus'])): ?>
+                                    <p class="pt-4 text-[13.7px] text-slate-500">
+                                        Album :
+                                        <?= htmlspecialchars($ficheMusique['alb_mus'], ENT_QUOTES, 'UTF-8') ?>
+                                    </p>
+                                <?php endif; ?>
+                                <p class="pt-2 text-sm text-slate-500">
+                                    Durée :
+                                    <?= htmlspecialchars((string) $ficheMusique['dur_mus'], ENT_QUOTES, 'UTF-8') ?>
+                                </p>
+                                <div class="pt-9">
+                                    <a href="?page=connexion"
+                                        class="inline-block rounded-lg bg-linear-to-r from-sky-400 to-indigo-400 px-5 py-2 text-[15.4px] leading-6 font-medium text-white hover:brightness-105">
+                                        Connectez-vous pour ajouter à votre bibliothèque
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 
     <footer class="border-t border-slate-200 bg-white px-4 pt-[21px] pb-5 text-center text-[13.7px] text-slate-500">
