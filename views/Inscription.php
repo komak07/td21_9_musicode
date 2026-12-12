@@ -31,7 +31,7 @@
 
         <section class="mx-auto flex w-full max-w-[448px] flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
             <h1 class="text-[28.2px] leading-9 font-semibold text-slate-900">Inscription</h1>
-            <form method="post" action="#" class="flex flex-col gap-5">
+            <form method="POST" action="index.php?page=inscription" class="flex flex-col gap-5">
                 <div class="flex flex-col gap-2">
                     <label for="demo-login-email" class="text-[13.6px] text-slate-700">Nom d'affichage</label>
                     <input type="text" id="demo-login-email" autocomplete="off" name="nom_util" class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
