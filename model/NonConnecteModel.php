@@ -9,7 +9,7 @@ function check_connexion($mail,$mdp){
 
     $utilisateur = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    var_dump($mail, $utilisateur, $utilisateur ? password_verify($mdp, $utilisateur['mdp_util']) : null);
+    //var_dump($mail, $utilisateur, $utilisateur ? password_verify($mdp, $utilisateur['mdp_util']) : null);
     if ($utilisateur && password_verify($mdp, $utilisateur['mdp_util'])) {
         session_regenerate_id(true);
         $_SESSION['connecte'] = true;

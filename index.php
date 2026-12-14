@@ -15,11 +15,11 @@ if (isset($_GET['page'])) {
 
 
                     if (check_connexion($mail, $mdp)) {
-                        header('Location: index.php');
+                        header('Location: .');
                         exit;
                     } else {
                         $erreur = "Identifiants incorrects.";
-                        echo $erreur . "ceci est un text";
+                        
                     }
                 }
                 require 'views/Connexion.php';
@@ -50,7 +50,7 @@ if (isset($_GET['page'])) {
 
                             $_SESSION['connecte'] = true;
                             $_SESSION['mail'] = $mail;
-                            header('Location: index.php');
+                            header('Location: .');
                             exit;
 
                             // Option B : Le renvoyer vers la page de connexion
@@ -81,7 +81,7 @@ if (isset($_GET['page'])) {
                 $_SESSION = []; // Vide les variables de session
                 session_destroy(); // Détruit la session sur le serveur
 
-                header('Location: index.php');
+                header('Location: .');
                 exit;
             case 'mon_compte':
                 $erreur = null;
