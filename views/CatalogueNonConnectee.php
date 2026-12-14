@@ -1,20 +1,6 @@
 <?php
-include_once 'model/NonConnecteModel.php';
-include_once 'model/NonConnecteModel.php';
-$listeMusiques = get_musiques();
-$ficheMusique = null;
-
-if (isset($_GET['fiche'])) {
-    foreach ($listeMusiques as $m) {
-        if ((string) $m['id_mus'] === (string) $_GET['fiche']) {
-            $ficheMusique = $m;
-            break;
-        }
-    }
-}
-
+$listeMusiques = $listeMusiques ?? [];
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
