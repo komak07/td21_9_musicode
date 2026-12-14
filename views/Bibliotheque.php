@@ -16,7 +16,7 @@
 
 <body>
     <header>
-        <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
+        <!--<div class="overflow-hidden rounded-lg border border-dashed border-slate-300">-->
             <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
                 <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
                     <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800"
@@ -37,7 +37,7 @@
                     </nav>
                 </div>
             </header>
-        </div>
+        <!--</div>-->
     </header>
 
     <!-- CORPS DE PAGE -->
@@ -111,12 +111,12 @@
     </div>
 
     <footer>
-        <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
+        <!--<div class="overflow-hidden rounded-lg border border-dashed border-slate-300">-->
             <footer
                 class="border-t border-slate-200 bg-white px-4 pt-[21px] pb-5 text-center text-[13.7px] text-slate-500">
                 <p>© 2026 Musicode · IUT Laval - R3.01 Développement web 2026-2027.</p>
             </footer>
-        </div>
+        <!--</div>-->
     </footer>
 </body>
 
