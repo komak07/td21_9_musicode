@@ -8,6 +8,7 @@ $mailUtil = $_SESSION['mail'] ?? null;
 $message = '';
 $erreur = '';
 $musiques = [];
+$ficheMusique = null;
 
 try {
     if (!is_string($mailUtil) || trim($mailUtil) === '') {
@@ -28,16 +29,24 @@ try {
 
         $ajoute = ajouterMusiqueBibliotheque($pdo, $mailUtil, $idMus, 2);
 
-        /*
         if ($ajoute) {
             $message = 'Musique ajoutée à votre bibliothèque (note par défaut : 2).';
         } else {
             $erreur = 'Cette musique est déjà dans votre bibliothèque.';
         }
-        */
     }
 
     $musiques = get_musiques();
+
+    if (isset($_GET['fiche']) && $_GET['fiche'] !== '') {
+        $idFiche = (string) $_GET['fiche'];
+        foreach ($musiques as $m) {
+            if ((string) $m['id_mus'] === $idFiche) {
+                $ficheMusique = $m;
+                break;
+            }
+        }
+    }
 } catch (PDOException | InvalidArgumentException $exception) {
     $erreur = $exception->getMessage();
 }

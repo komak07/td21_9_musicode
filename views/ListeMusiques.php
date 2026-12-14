@@ -30,7 +30,7 @@
         </div>
     </header>
 
-    <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen"> <!-- la div importante qui prend tout le contenu -->
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-12 px-4 pt-8 pb-16 min-h-screen"> <!-- la div importante qui prend tout le contenu, OLALA JSUIS TROP CHAUD ! -->
 
         <div class="flex flex-col gap-1">
             <div class="flex flex-wrap items-center justify-between gap-4">
