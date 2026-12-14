@@ -37,7 +37,7 @@ Depuis "Mon Compte"
 -[OK] Ma bibliotheque
 -//pouvoir acceder a "ajouter une musique"
 -[OK]pouvoir acceder a cathalogue
--avoir l'affichage par default correct
+-[OK]avoir l'affichage par default correct
 -[OK] rendre la MAJ MDP fonctionnel
 
 Depuis "Catalogue"
