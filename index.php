@@ -19,7 +19,7 @@ if (isset($_GET['page'])) {
                         exit;
                     } else {
                         $erreur = "Identifiants incorrects.";
-                        
+
                     }
                 }
                 require 'views/Connexion.php';
@@ -71,6 +71,7 @@ if (isset($_GET['page'])) {
                 require_once 'controllers/NonConnecteController.php';
                 break;
 
+
             default:
                 require_once 'views/CatalogueNonConnectee.php';
                 break;
@@ -86,7 +87,7 @@ if (isset($_GET['page'])) {
             case 'mon_compte':
                 $erreur = null;
                 $message = null;
-                require_once ('model/MonCompteModel.php');
+                require_once('model/MonCompteModel.php');
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $nom = trim($_POST['nom'] ?? '');
                     $pwd = $_POST['pwd'] ?? '';
@@ -117,6 +118,36 @@ if (isset($_GET['page'])) {
                 break;
             case 'catalogue':
                 require 'controllers/CatalogueConnecteeController.php';
+                break;
+            case 'ajoutMusique':
+                if (!isset($_POST['titre'])) {
+                    require_once 'controllers/AjoutMusiqueController.php';
+                }
+                require_once 'model/AjoutMusiqueModel.php';
+                if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                    $titre = trim($_POST['titre'] ?? '');
+                    $artiste = trim($_POST['artiste'] ?? '');
+                    $album = trim($_POST['album'] ?? '');
+                    $minutes = (int) ($_POST['minutes'] ?? 0);
+                    $seconds = (int) ($_POST['seconds'] ?? 0);
+
+                    $dureeTotale = ($minutes * 60) + $seconds;
+
+                    if (empty($titre) || empty($artiste)) {
+                        $erreur = "Le titre et l'artiste sont obligatoires.";
+                    } elseif (mb_strlen($titre) > 50 || mb_strlen($artiste) > 50 || mb_strlen($album) > 50) {
+                        $erreur = "Les champs texte ne doivent pas dépasser 50 caractères.";
+                    } elseif ($minutes < 0 || $seconds < 0 || $seconds > 59 || $dureeTotale <= 0) {
+                        $erreur = "Veuillez saisir une durée valide (supérieure à 0 seconde).";
+                    } else {
+                        if (ajouter_musique($titre, $artiste, $dureeTotale, $album)) {
+                            header('Location: ?page=catalogue');
+                            exit;
+                        } else {
+                            $erreur = "Une erreur est survenue lors de l'enregistrement de la musique.";
+                        }
+                    }
+                }
                 break;
 
             default:
