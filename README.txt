@@ -16,7 +16,7 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠻⠿⠿⠿⠿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 
 
-Il faudrait faire les erreurs dans les formulaires (connexion/inscription/modification de profil (mon_compte))
+[OK]Il faudrait faire les erreurs dans les formulaires (connexion/inscription/modification de profil (mon_compte))
 
 [OK] il manque un acces catalogue, quand on est connecter, une page qui affiche les detaille d'une musique depuis catalogue connecté.
 sa parait pas grand chose, je pressent 3bonne heures de taff. (ça à pris 12 minutes)

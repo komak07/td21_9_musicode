@@ -86,7 +86,7 @@ if (isset($_GET['fiche'])) {
                         <?php endif; ?>
                     </p>
                     <p class="pt-2 text-xs text-slate-400">Durée :
-                        <?= htmlspecialchars((string) $musique['dur_mus'], ENT_QUOTES, 'UTF-8') ?>
+                        <?= sprintf("%02d'%02d\"", intdiv((int) $musique['dur_mus'], 60), (int) $musique['dur_mus'] % 60) ?>
                     </p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
                         <a href="?page=catalogue&fiche=<?= $musique['id_mus'] ?>" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
@@ -126,7 +126,7 @@ if (isset($_GET['fiche'])) {
                                 </p>
                             <?php endif; ?>
                             <p class="pt-2 text-sm text-slate-500">
-                                Durée : <?= htmlspecialchars((string) $ficheMusique['dur_mus'], ENT_QUOTES, 'UTF-8') ?>
+                                Durée : <?= sprintf("%02d'%02d\"", intdiv((int) $ficheMusique['dur_mus'], 60), (int) $ficheMusique['dur_mus'] % 60) ?>
                             </p>
                             <div class="pt-9">
                                 <form method="post" action="?page=catalogue">

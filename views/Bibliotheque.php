@@ -81,7 +81,7 @@
                                 <?= htmlspecialchars((string) $music['album'], ENT_QUOTES, 'UTF-8') ?>
                             </p>
                             <p class="pt-2 text-xs text-slate-400">
-                                Durée : <?= htmlspecialchars((string) $music['duration'], ENT_QUOTES, 'UTF-8') ?>
+                                Durée : <?= htmlspecialchars((string) sprintf("%02d'%02d\"", intdiv((int) $music['duration'], 60), (int) $music['duration'] % 60), ENT_QUOTES, 'UTF-8') ?>
                             </p>
 
                             <form method="post" class="flex flex-wrap items-center gap-3 pt-3">
